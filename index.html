@@ -378,6 +378,159 @@ details.how li{margin:4px 0}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .movebar{display:block;padding:11px 16px;background:#A47622;color:#fff;font-weight:700;font-size:14px;text-align:center;text-decoration:none}
 body.pubmode #toast{bottom:28px}
+.dtools{margin-top:16px}
+
+/* ───── PC 화면 — 넓은 화면(960px 이상)에서만 쓰는 배치. 휴대폰 화면은 위 그대로 ───── */
+.pchead,.pc-hero,.pc-tiles,.bnav-brand{display:none}
+@media (min-width:960px){
+  .m-only{display:none!important}
+
+  /* 위쪽 메뉴 */
+  .pchead{display:block;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  .pchead .in{max-width:1180px;height:72px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:24px}
+  .pclogo{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;color:var(--navy)}
+  .pclogo img{display:block;height:40px;width:auto}
+  .pclogo b{font:700 18px/1 var(--serif);letter-spacing:.34em}
+  .pcnav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .pcnav button{position:relative;border:0;background:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:16px;color:var(--ink2)}
+  .pcnav button:hover{background:var(--line2);color:var(--ink)}
+  .pcnav button.on{color:var(--navy)}
+  .pcnav button.on::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px;background:var(--gold)}
+  .pcnav button.cta{margin-left:12px;padding:10px 22px;border-radius:999px;background:var(--gold);color:#fff}
+  .pcnav button.cta:hover{background:#8F6619;color:#fff}
+  .pcnav button.cta.on::after{display:none}
+  .pub{max-width:1180px;padding:40px 40px 56px}
+  .pub .sec{font:700 22px/1.3 var(--serif);color:var(--ink);margin:0 0 16px}
+  .foot{margin-top:56px;padding-top:24px}
+
+  /* 처음 화면 */
+  .pc-hero{display:block;position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .pc-hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(216,180,103,.32);border-radius:20px;pointer-events:none}
+  .pc-hero .in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:76px 40px 72px;display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:64px;align-items:center}
+  .ph-logo{display:block;width:330px;height:auto}
+  .ph-k{margin-top:20px;font:700 17px/1 var(--sans);letter-spacing:.62em;color:var(--gold2)}
+  .ph-intro{margin:26px 0 0;font:600 22px/1.65 var(--serif);color:#ECE7DB;white-space:pre-line}
+  .ph-teams{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .ph-teams span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(216,180,103,.4);background:rgba(255,255,255,.04);font-weight:700;font-size:15px;color:#ECE7DB}
+  .ph-teams i{width:10px;height:10px;border-radius:50%;background:var(--tc)}
+  .ph-ev{display:block;width:100%;text-align:left;border:0;border-radius:20px;background:#fff;color:var(--ink);padding:28px 30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.30)}
+  button.ph-ev:hover{box-shadow:0 0 0 3px var(--gold2),0 24px 60px rgba(0,0,0,.30)}
+  .ph-lab{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted)}
+  .ph-t{display:block;font:700 28px/1.3 var(--serif);margin:12px 0 16px}
+  .ph-rows{display:grid;grid-template-columns:52px 1fr;gap:8px 12px;font-size:16px;color:var(--ink2);line-height:1.45}
+  .ph-rows .k{color:var(--muted);font-size:14px;padding-top:1px}
+  .ph-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+  .ph-cta .cnt{color:var(--ok);font-weight:700}
+  .ph-cta .go{margin-left:auto;padding:11px 20px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+  .ph-none{display:block;color:var(--ink2);margin:14px 0 4px;font-size:16px}
+  .p-home{padding-top:48px}
+  .pc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:52px}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:26px 26px 22px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(26,32,54,.06),0 14px 30px rgba(26,32,54,.10)}
+  .tile svg{width:30px;height:30px;color:var(--gold)}
+  .tile b{font:700 20px/1.3 var(--serif);margin-top:6px}
+  .tile span{font-size:15px;line-height:1.55;color:var(--ink2)}
+  .tile em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:700;font-size:15px;color:var(--gold)}
+  .tile.gold{border-color:var(--gold2);background:linear-gradient(135deg,#FFFDF8 0%,#F6EEDC 100%)}
+  .evs{margin-bottom:52px}
+  .evs.one,.evs .evcard.first{display:none}
+  .evlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .evlist .evcard{margin:0}
+  .pklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .pklist .pk{height:100%;margin:0;padding:16px 14px}
+  .evcard,.pk,.dcard,.jbanner{transition:border-color .15s,box-shadow .15s,transform .15s}
+  .evcard:hover,.pk:hover,.dcard:hover,.jbanner:hover{border-color:var(--gold2);box-shadow:0 2px 4px rgba(26,32,54,.05),0 10px 24px rgba(26,32,54,.08)}
+
+  /* 행사 안내 · 회원 카드 만들기 — 두 단 */
+  .pcols{display:grid;gap:32px;align-items:start}
+  .p-event .pcols{grid-template-columns:minmax(0,1fr) 460px}
+  .p-event .pcols.solo{grid-template-columns:minmax(0,820px);justify-content:center}
+  .p-event .pside{position:sticky;top:96px}
+  .p-event .pside .card{margin-top:0}
+  .p-event .pmain .card{margin-top:20px;padding:24px 26px}
+  .p-event .invhero{padding:60px 48px 48px;border-radius:24px}
+  .p-event .invhero::before{inset:12px;border-radius:16px}
+  .p-event .seal-logo{width:220px}
+  .p-event .invhero h1{font-size:40px;margin:16px 0 18px}
+  .p-event .when{font-size:21px}
+  .p-event .where{font-size:18px}
+  .p-event .ngrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .p-event .nm{font-size:17px}
+  .p-join .pcols{grid-template-columns:420px minmax(0,1fr)}
+  .p-join .pmain{position:sticky;top:96px}
+  .p-join .jhero{padding:48px 34px 40px}
+  .p-join .pside .card{margin-top:0;padding:30px 34px}
+  .p-join .ngrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .p-join #jf{max-width:660px}
+
+  /* 회원 소개 · 사진게시판 */
+  .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .phead .ptitle{text-align:left;font-size:36px;margin:0}
+  .phead .psub{text-align:left;margin:8px 0 0;font-size:16px}
+  .phead .jbanner{width:auto;max-width:460px;margin:0}
+  .phead .btn.block{display:inline-flex;width:auto;min-height:52px;padding:12px 26px;font-size:16px}
+  .dtools{display:flex;align-items:center;gap:12px;margin-top:28px}
+  .dtools .ttabs{flex:0 0 auto;margin:0}
+  .dtools .tt{flex:0 0 auto;padding:10px 20px}
+  .dtools .search{max-width:360px;margin:0 0 0 auto}
+  .p-dir .dgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
+  .dcard{cursor:pointer}
+  .dcard:hover{transform:translateY(-2px)}
+  .achips{flex-wrap:wrap;overflow:visible;margin:28px 0 18px;padding:0}
+  .ach{padding:9px 16px;font-size:15px}
+  .pgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .pth{border-radius:10px;cursor:zoom-in}
+  .pth img{transition:transform .3s}
+  .pth:hover img{transform:scale(1.05)}
+  .pmore{max-width:360px;margin:16px auto 0}
+
+  /* 사진 크게 보기 */
+  .lbx-img{padding:80px 120px 0}
+  .lbx-nav{width:64px;height:100px;border-radius:14px;font-size:46px}
+  .lbx-nav:hover{background:rgba(255,255,255,.22)}
+  .lbx-nav.lp{left:32px}.lbx-nav.ln{right:32px}
+  .lbx-x{top:20px;right:28px;width:50px;height:50px}
+  .lbx-cap{text-align:center;padding:18px 24px 26px}
+
+  /* 창 — 아래에서 올라오는 대신 화면 가운데에 */
+  .sheet{left:50%;right:auto;top:50%;bottom:auto;margin:0;width:min(580px,calc(100vw - 48px));max-height:86vh;border-radius:18px;transform:translate(-50%,-50%);animation:pop .16s ease-out}
+  @keyframes pop{from{opacity:.4;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+  .sheet-f{padding-bottom:14px}
+  #toast,body.pubmode #toast{bottom:36px}
+
+  /* 임원 관리 — 왼쪽 세로 메뉴 */
+  .adm{padding:0 0 0 248px}
+  .adm.lead{padding-left:0}
+  .abar{height:66px;padding:0 24px 0 40px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .abar-l b{font-size:21px}
+  .abar .iconbtn{color:var(--ink2)}
+  .abar .iconbtn:hover{background:var(--line2)}
+  .abar .sync{color:var(--gold)}
+  .bnav{top:0;bottom:0;right:auto;width:248px;display:flex;flex-direction:column;gap:4px;padding:0 16px 24px;background:var(--navy);border-top:0;overflow-y:auto}
+  .bnav-brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 -16px 12px;padding:28px 0 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .bnav-brand img{display:block;width:136px;height:auto}
+  .bnav-brand b{font:700 13px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:var(--gold2)}
+  .bnav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 16px;border-radius:10px;font-size:16px;color:#C9C3B5}
+  .bnav button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .bnav button.on{background:rgba(216,180,103,.16);color:#fff}
+  .bnav button.on svg{color:var(--gold2)}
+  .bnav svg{width:22px;height:22px}
+  .bnav .dot{position:static;margin-left:auto}
+  .pad{max-width:1180px;padding:28px 40px 56px}
+  .evhead{padding:22px 40px 0}
+  .evhead > *{max-width:1100px}
+  .evh-t{font-size:26px}
+  .evh-m{font-size:15px}
+  .aevs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .aevs .aev{margin:0}
+  .aev{transition:border-color .15s}
+  .aev:hover{border-color:var(--gold2)}
+  .btn.newev{display:inline-flex;width:auto;padding:10px 24px}
+  .tgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+  .tgroups .tgroup{margin-top:4px}
+  .sumbar{max-width:720px}
+  .apgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -507,8 +660,19 @@ function footHtml(site) {
   return `<footer class="foot"><div class="flinks"><button data-pa="join">회원 카드 만들기</button><button data-pa="dir">회원 소개</button><button data-pa="photos">사진게시판</button></div>${site && site.contact ? `<div>문의 · ${telLinks(site.contact)}</div>` : ''}<a class="admlink" href="${h(B.base)}?admin" target="_top">임원 관리</a></footer>`;
 }
 function errorHtml(t) {
-  return `<main class="pub">${brandHtml((B.site && B.site.name) || '백인회')}<div class="empty">${h(t)}</div><div style="text-align:center;margin-top:14px"><a class="btn" href="${h(B.base)}" target="_top">처음 화면으로</a></div></main>`;
+  return `${pcHead('')}<main class="pub">${brandHtml((B.site && B.site.name) || '백인회')}<div class="empty">${h(t)}</div><div style="text-align:center;margin-top:14px"><a class="btn" href="${h(B.base)}" target="_top">처음 화면으로</a></div></main>`;
 }
+// PC 화면 위쪽 메뉴 — 휴대폰에서는 보이지 않음(.pchead는 넓은 화면에서만 나옴)
+function curSite() {
+  return (P.home && P.home.site) || (P.data && P.data.site) || (J.d && J.d.site) || (DIR.d && DIR.d.site) || (AL.d && AL.d.site) || B.site || { name: '백인회' };
+}
+function pcHead(on) {
+  const site = curSite(), name = site.name || '백인회';
+  const b = (k, label, cls) => `<button class="${[on === k ? 'on' : '', cls || ''].join(' ').trim()}" data-pa="${k}"${on === k ? ' aria-current="page"' : ''}>${label}</button>`;
+  return `<header class="pchead"><div class="in"><button class="pclogo" data-pa="home" aria-label="${h(name)} 처음 화면">${name === '백인회' ? `<img src="${LOGO}" alt="">` : ''}<b>${h(name)}</b></button>
+    <nav class="pcnav" aria-label="메뉴">${b('home', '처음 화면')}${b('dir', '회원 소개')}${b('photos', '사진게시판')}${b('join', '회원 카드 만들기', 'cta')}</nav></div></header>`;
+}
+const pubLoading = (on, t) => pcHead(on) + loadingHtml(t);
 
 /* ───────── 이름 찾기(붙여넣기 분석) ───────── */
 const HANGUL = /[가-힣]/;
@@ -653,33 +817,53 @@ const pastCard = ev => {
 function renderHome(d) {
   P.home = d; P.data = null;
   document.title = d.site.name;
-  const card = ev => {
+  const card = (ev, i) => {
     const dt = pd(ev.date);
-    return `<button class="evcard" data-ev="${h(ev.id)}">
+    return `<button class="evcard${i === 0 ? ' first' : ''}" data-ev="${h(ev.id)}">
       <div class="evdate"><b>${dt ? dt.getDate() : '·'}</b><span>${dt ? (dt.getMonth() + 1) + '월' : ''}</span><em>${dt ? DOW[dt.getDay()] + '요일' : ''}</em></div>
       <div class="evbody"><div class="evtitle">${h(ev.title)}</div>
         <div class="evmeta">${h([tKo(ev.time), ev.place].filter(Boolean).join(' · '))}</div>
         <div class="evfoot">${ev.date ? `<span class="dday">${h(dday(ev.date, d.today))}</span>` : ''}${ev.yes ? `<span class="cnt">참석 ${ev.yes}명</span>` : ''}<span class="go">${ev.status === '진행' ? '회신하기 ›' : '보기 ›'}</span></div>
       </div></button>`;
   };
-  app.innerHTML = `<main class="pub">${brandHtml(d.site.name)}${d.site.intro ? `<p class="intro">${h(d.site.intro)}</p>` : ''}
-    <nav class="qnav" aria-label="바로가기"><button data-pa="dir">${ICON.users}<span>회원 소개</span></button><button data-pa="photos">${ICON.cam}<span>사진게시판</span></button></nav>
-    <h2 class="sec">다가오는 행사</h2>
-    ${d.upcoming.length ? d.upcoming.map(card).join('') : '<div class="empty">예정된 행사가 없습니다.</div>'}
-    ${memberSection()}
-    ${d.past.length ? `<h2 class="sec">지난 행사</h2>${d.past.map(pastCard).join('')}` : ''}
+  app.innerHTML = pcHead('home') + homeHero(d) + `<main class="pub p-home">
+    <div class="m-only">${brandHtml(d.site.name)}${d.site.intro ? `<p class="intro">${h(d.site.intro)}</p>` : ''}
+    <nav class="qnav" aria-label="바로가기"><button data-pa="dir">${ICON.users}<span>회원 소개</span></button><button data-pa="photos">${ICON.cam}<span>사진게시판</span></button></nav></div>
+    <nav class="pc-tiles" aria-label="바로가기">${homeTile('join', ICON.card, '회원 카드 만들기', '사진·업체·하는 일을 올리면 회원 소개와 백인회 카탈로그에 실립니다.', '만들기 ›', 'gold')}${homeTile('dir', ICON.users, '회원 소개', '회원들의 업체와 하는 일을 한눈에 봅니다.', '보기 ›')}${homeTile('photos', ICON.cam, '사진게시판', '행사에서 찍은 사진을 함께 보고 올립니다.', '보기 ›')}</nav>
+    <section class="evs${d.upcoming.length < 2 ? ' one' : ''}"><h2 class="sec">다가오는 행사</h2>
+    <div class="evlist">${d.upcoming.length ? d.upcoming.map(card).join('') : '<div class="empty">예정된 행사가 없습니다.</div>'}</div></section>
+    <div class="m-only">${memberSection()}</div>
+    ${d.past.length ? `<section class="pasts"><h2 class="sec">지난 행사</h2><div class="pklist">${d.past.map(pastCard).join('')}</div></section>` : ''}
     ${footHtml(d.site)}</main>`;
   window.scrollTo(0, 0);
 }
 
+// PC 처음 화면 맨 위 — 왼쪽 로고·소개·조, 오른쪽 가장 가까운 행사
+function homeHero(d) {
+  const site = d.site, f = d.upcoming[0];
+  const teams = [1, 2, 3].filter(n => site.teams && site.teams[n]).map(n => `<span style="--tc:${TEAM_COLOR[n]}"><i></i>${h(teamName(n, site))}</span>`).join('');
+  const ev = f ? `<button class="ph-ev" data-ev="${h(f.id)}">
+      <span class="ph-lab"><span>다가오는 행사</span>${f.date ? `<span class="dday">${h(dday(f.date, d.today))}</span>` : ''}</span>
+      <span class="ph-t">${h(f.title)}</span>
+      <span class="ph-rows">${f.date ? `<span class="k">일시</span><span>${h(dLong(f.date))}${f.time ? ' · ' + h(tKo(f.time)) : ''}</span>` : ''}${f.place ? `<span class="k">장소</span><span>${h(f.place)}</span>` : ''}</span>
+      <span class="ph-cta">${f.yes ? `<span class="cnt">참석 ${f.yes}명</span>` : ''}<span class="go">${f.status === '진행' ? '참석 회신하기 ›' : '자세히 보기 ›'}</span></span></button>`
+    : `<div class="ph-ev"><span class="ph-lab">다가오는 행사</span><span class="ph-none">예정된 행사가 없습니다.<br>새 행사가 잡히면 여기에 안내가 나옵니다.</span></div>`;
+  return `<section class="pc-hero"><div class="in"><div class="ph-l">
+      ${site.name === '백인회' ? `<img class="ph-logo" src="${LOGO}" alt="백인회 百人會"><div class="ph-k">백인회</div>` : `<div class="hanja">${h(site.name)}</div>`}
+      ${site.intro ? `<p class="ph-intro">${h(site.intro)}</p>` : ''}
+      ${teams ? `<div class="ph-teams">${teams}</div>` : ''}
+    </div><div class="ph-r">${ev}</div></div></section>`;
+}
+const homeTile = (pa, icon, title, text, go, cls) => `<button class="tile${cls ? ' ' + cls : ''}" data-pa="${pa}">${icon}<b>${h(title)}</b><span>${h(text)}</span><em>${h(go)}</em></button>`;
+
 async function goHome(push) {
   if (push) histPush({});
-  if (P.home) renderHome(P.home); else app.innerHTML = loadingHtml();
+  if (P.home) renderHome(P.home); else app.innerHTML = pubLoading('home');
   try { renderHome(await api('pub_home')); } catch (e) { if (!P.home) app.innerHTML = errorHtml(errMsg(e)); }
 }
 
 async function openEvent(id, push) {
-  app.innerHTML = loadingHtml('초대장을 여는 중…');
+  app.innerHTML = pubLoading('home', '초대장을 여는 중…');
   try { const d = await api('pub_event', id); if (push) histPush({ e: id }); renderEvent(d); }
   catch (e) { app.innerHTML = errorHtml(errMsg(e)); }
 }
@@ -693,8 +877,15 @@ function renderEvent(d) {
   document.title = ev.title + ' · ' + site.name;
   const mapQ = ev.address || ev.place;
   const past = !!(ev.date && d.today && ev.date < d.today);
-  app.innerHTML = `<main class="pub">
-    <div class="topline"><button class="back" data-pa="home">‹ 전체 행사</button><span class="mini">${h(site.name)}</span></div>
+  const side = past ? (d.counts.yes ? `<section class="card"><h3>함께한 회원</h3><div class="closed"><b>${d.counts.yes}명</b>이 함께했습니다.</div></section>` : '') : `<section class="card" id="reply">
+      <h3>참석 여부 회신</h3>
+      ${ev.deadline && ev.status === '진행' ? `<p class="dl">${h(dShort(ev.deadline))}까지 알려 주세요</p>` : ''}
+      <div class="count" id="cnt">${cntHtml(d.counts)}</div>
+      <div id="rbox"></div>
+    </section>`;
+  app.innerHTML = pcHead('home') + `<main class="pub p-event">
+    <div class="topline m-only"><button class="back" data-pa="home">‹ 전체 행사</button><span class="mini">${h(site.name)}</span></div>
+    <div class="pcols${side ? '' : ' solo'}"><div class="pmain">
     <section class="invhero">
       ${site.name === '백인회' ? `<img class="seal-logo" src="${LOGO}" alt="백인회 百人會">` : `<div class="seal">${h(site.name)}</div>`}
       ${ev.date ? `<div class="dd">${h(dday(ev.date, d.today))}</div>` : ''}
@@ -707,12 +898,7 @@ function renderEvent(d) {
     ${ev.fee && !past ? `<section class="card"><h3>회비</h3><div class="feeamt">${won(ev.fee)}</div>${d.vacctOn && DUES_TRACK
       ? `<p class="vnote">회원마다 <b>전용 입금 계좌</b>가 있습니다. 아래에서 이름을 누르면 내 계좌가 나옵니다.<br>입금자 이름이 달라도 본인 입금으로 확인됩니다.</p>`
       : ev.account ? `<div class="acc"><span>${h(ev.account)}</span><button class="btn sm" data-copy="${h(ev.account)}">계좌 복사</button></div>` : ''}</section>` : ''}
-    ${past ? (d.counts.yes ? `<section class="card"><h3>함께한 회원</h3><div class="closed"><b>${d.counts.yes}명</b>이 함께했습니다.</div></section>` : '') : `<section class="card" id="reply">
-      <h3>참석 여부 회신</h3>
-      ${ev.deadline && ev.status === '진행' ? `<p class="dl">${h(dShort(ev.deadline))}까지 알려 주세요</p>` : ''}
-      <div class="count" id="cnt">${cntHtml(d.counts)}</div>
-      <div id="rbox"></div>
-    </section>`}
+    </div>${side ? `<aside class="pside">${side}</aside>` : ''}</div>
     ${footHtml(site)}
   </main>`;
   renderReply();
@@ -898,7 +1084,7 @@ function memberSection() {
 }
 
 async function openJoin(push) {
-  app.innerHTML = loadingHtml('회원 명단을 여는 중…');
+  app.innerHTML = pubLoading('join', '회원 명단을 여는 중…');
   try { const d = await api('pub_joinInfo'); if (push) histPush({ join: '' }); renderJoin(d); }
   catch (e) { app.innerHTML = errorHtml(errMsg(e)); }
 }
@@ -908,15 +1094,15 @@ function renderJoin(d) {
   J.team = (d.teams.filter(t => t.members.length)[0] || { no: 1 }).no;
   document.title = '회원 카드 만들기 · ' + d.site.name;
   const pct = d.total ? Math.round(d.joined * 100 / d.total) : 0;
-  app.innerHTML = `<main class="pub">
-    <div class="topline"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
-    <section class="invhero jhero">
+  app.innerHTML = pcHead('join') + `<main class="pub p-join">
+    <div class="topline m-only"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
+    <div class="pcols"><div class="pmain"><section class="invhero jhero">
       ${d.site.name === '백인회' ? `<img class="seal-logo" src="${LOGO}" alt="백인회 百人會">` : `<div class="seal">${h(d.site.name)}</div>`}
       <h1>회원 카드 만들기</h1>
       <p>사진과 업체·하는 일을 올려 주세요.<br>내시면 바로 <b>회원 소개</b>와 <b>백인회 카탈로그</b>에 실립니다.</p>
       <div class="jprog"><div class="bar"><i style="width:${pct}%"></i></div><span>지금까지 <b>${d.joined}명</b> 등록 · 전체 ${d.total}명</span></div>
-    </section>
-    <section class="card" id="jbox"></section>
+    </section></div>
+    <div class="pside"><section class="card" id="jbox"></section></div></div>
     ${footHtml(d.site)}
   </main>`;
   renderJoinBox();
@@ -1088,7 +1274,7 @@ function joinDoneHtml() {
 
 /* ── 회원 소개 ── */
 async function openDir(push) {
-  app.innerHTML = loadingHtml('회원 소개를 여는 중…');
+  app.innerHTML = pubLoading('dir', '회원 소개를 여는 중…');
   try { const d = await api('pub_cards'); if (push) histPush({ members: '' }); renderDir(d); }
   catch (e) { app.innerHTML = errorHtml(errMsg(e)); }
 }
@@ -1097,13 +1283,13 @@ function renderDir(d) {
   DIR.d = d; DIR.q = ''; DIR.team = 0;
   document.title = '회원 소개 · ' + d.site.name;
   const teams = [0, 1, 2, 3].filter(no => !no || d.list.some(c => teamNo(c) === no));
-  app.innerHTML = `<main class="pub">
-    <div class="topline"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
-    <h1 class="ptitle">회원 소개</h1>
-    <p class="psub">${h(d.site.name)} 회원 ${d.total}명 가운데 <b>${d.list.length}명</b>이 소개를 올렸습니다.</p>
-    <button class="jbanner sm" data-pa="join"><span class="jb-t"><b>아직 안 올리셨나요?</b><span>1분이면 내 회원 카드를 만들 수 있어요.</span></span><span class="jb-go">만들기 ›</span></button>
-    ${d.list.length ? `<div class="ttabs dtabs" style="margin-top:16px">${teams.map(no => `<button class="tt ${DIR.team === no ? 'on' : ''}" data-dteam="${no}" style="--tc:${no ? TEAM_COLOR[no] : 'var(--gold2)'}"><i></i>${no ? h(teamName(no, d.site)) : '전체'}</button>`).join('')}</div>
-    <input class="search" type="search" placeholder="이름·업체·업종으로 찾기" data-dq aria-label="이름·업체·업종으로 찾기">
+  app.innerHTML = pcHead('dir') + `<main class="pub p-dir">
+    <div class="topline m-only"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
+    <div class="phead"><div><h1 class="ptitle">회원 소개</h1>
+    <p class="psub">${h(d.site.name)} 회원 ${d.total}명 가운데 <b>${d.list.length}명</b>이 소개를 올렸습니다.</p></div>
+    <button class="jbanner sm" data-pa="join"><span class="jb-t"><b>아직 안 올리셨나요?</b><span>1분이면 내 회원 카드를 만들 수 있어요.</span></span><span class="jb-go">만들기 ›</span></button></div>
+    ${d.list.length ? `<div class="dtools"><div class="ttabs dtabs">${teams.map(no => `<button class="tt ${DIR.team === no ? 'on' : ''}" data-dteam="${no}" style="--tc:${no ? TEAM_COLOR[no] : 'var(--gold2)'}"><i></i>${no ? h(teamName(no, d.site)) : '전체'}</button>`).join('')}</div>
+    <input class="search" type="search" placeholder="이름·업체·업종으로 찾기" data-dq aria-label="이름·업체·업종으로 찾기"></div>
     <div class="dgrid" id="dgrid">${dirGridHtml()}</div>` : '<div class="empty" style="margin-top:16px">아직 실린 회원 소개가 없습니다.<br>첫 번째로 회원 카드를 만들어 주세요.</div>'}
     ${footHtml(d.site)}
   </main>`;
@@ -1155,7 +1341,7 @@ const AL = { d: null, album: null, ph: {}, show: 60, cur: -1, big: {}, bigKeys: 
 const BIG_MAX = 860000, THUMB_MAX = 46000;
 
 async function openAlbum(push) {
-  app.innerHTML = loadingHtml('사진게시판을 여는 중…');
+  app.innerHTML = pubLoading('photos', '사진게시판을 여는 중…');
   try { const d = await api('pub_album'); if (push) histPush({ photos: '' }); renderAlbum(d); }
   catch (e) { app.innerHTML = errorHtml(errMsg(e)); }
 }
@@ -1168,11 +1354,11 @@ function renderAlbum(d, keep) {
   if (!keep) AL.show = 60;
   document.title = '사진게시판 · ' + d.site.name;
   const total = d.list.length;
-  app.innerHTML = `<main class="pub">
-    <div class="topline"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
-    <h1 class="ptitle">사진게시판</h1>
-    <p class="psub">${total ? `행사에서 찍은 사진 <b>${total}장</b>을 함께 봅니다.` : '행사에서 찍은 사진을 함께 나눠요.'}</p>
-    <button class="btn gold block" data-pa="upload">${ICON.cam}<span>사진 올리기</span></button>
+  app.innerHTML = pcHead('photos') + `<main class="pub p-album">
+    <div class="topline m-only"><button class="back" data-pa="home">‹ 처음 화면</button><span class="mini">${h(d.site.name)}</span></div>
+    <div class="phead"><div><h1 class="ptitle">사진게시판</h1>
+    <p class="psub">${total ? `행사에서 찍은 사진 <b>${total}장</b>을 함께 봅니다.` : '행사에서 찍은 사진을 함께 나눠요.'}</p></div>
+    <button class="btn gold block" data-pa="upload">${ICON.cam}<span>사진 올리기</span></button></div>
     ${total ? `<div class="achips" id="achips"></div><div class="pgrid" id="pgrid"></div>`
       : '<div class="empty" style="margin-top:16px">아직 올라온 사진이 없습니다.<br>행사 사진을 첫 번째로 올려 주세요.</div>'}
     ${footHtml(d.site)}
@@ -1573,7 +1759,7 @@ function renderAdm(keepScroll) {
 }
 
 function navHtml() {
-  return `<nav class="bnav" style="grid-template-columns:repeat(${DUES_TRACK ? 7 : 6},1fr)">${navBtn('events', '행사', ICON.cal)}${navBtn('members', '회원', ICON.users)}${navBtn('join', '가입', ICON.card, pendingCards().length)}${DUES_TRACK ? navBtn('deposits', '입금', ICON.won, pendingDeps().length) : ''}${navBtn('photos', '사진', ICON.cam)}${navBtn('files', '자료', ICON.folder)}${navBtn('settings', '설정', ICON.gear)}</nav>`;
+  return `<nav class="bnav" style="grid-template-columns:repeat(${DUES_TRACK ? 7 : 6},1fr)"><div class="bnav-brand">${(S.D.site.name || '백인회') === '백인회' ? `<img src="${LOGO}" alt="">` : ''}<b>임원 관리</b></div>${navBtn('events', '행사', ICON.cal)}${navBtn('members', '회원', ICON.users)}${navBtn('join', '가입', ICON.card, pendingCards().length)}${DUES_TRACK ? navBtn('deposits', '입금', ICON.won, pendingDeps().length) : ''}${navBtn('photos', '사진', ICON.cam)}${navBtn('files', '자료', ICON.folder)}${navBtn('settings', '설정', ICON.gear)}</nav>`;
 }
 
 async function reloadData(quiet) {
@@ -1605,9 +1791,9 @@ function eventsHtml() {
       <div class="bar"><i class="b-ok" style="width:${pct(st.yes)}%"></i><i class="b-no" style="width:${pct(st.no)}%"></i></div>
     </button>`;
   };
-  return `<button class="btn primary block" data-a="newEvent">+ 새 행사 만들기</button>
-    <h2 class="sec">예정된 행사</h2>${up.length ? up.map(card).join('') : '<div class="empty">예정된 행사가 없습니다.<br>위 버튼으로 행사를 만들면 안내 문구·회신 링크가 바로 생깁니다.</div>'}
-    ${past.length ? `<h2 class="sec">지난 행사</h2>${past.map(card).join('')}` : ''}`;
+  return `<button class="btn primary block newev" data-a="newEvent">+ 새 행사 만들기</button>
+    <h2 class="sec">예정된 행사</h2>${up.length ? `<div class="aevs">${up.map(card).join('')}</div>` : '<div class="empty">예정된 행사가 없습니다.<br>위 버튼으로 행사를 만들면 안내 문구·회신 링크가 바로 생깁니다.</div>'}
+    ${past.length ? `<h2 class="sec">지난 행사</h2><div class="aevs">${past.map(card).join('')}</div>` : ''}`;
 }
 
 /* ── 행사 상세 ── */
@@ -1656,7 +1842,7 @@ function groupedList(ev, mode) {
   const mem = evMembers(ev).filter(m => passFilter(ev, m, mode) && (!q || m.name.indexOf(q) >= 0));
   const groups = [1, 2, 3, 0].map(no => ({ no: no, list: mem.filter(m => teamNo(m) === no) })).filter(g => g.list.length);
   if (!groups.length) return '<div class="empty">해당하는 회원이 없습니다.</div>';
-  return groups.map(g => `<div class="tgroup"><div class="tgh" style="--tc:${TEAM_COLOR[g.no]}"><i></i>${h(teamName(g.no, site))}<small>${g.list.length}명</small></div>${g.list.map(m => rowHtml(ev, m, mode)).join('')}</div>`).join('');
+  return `<div class="tgroups">${groups.map(g => `<div class="tgroup"><div class="tgh" style="--tc:${TEAM_COLOR[g.no]}"><i></i>${h(teamName(g.no, site))}<small>${g.list.length}명</small></div>${g.list.map(m => rowHtml(ev, m, mode)).join('')}</div>`).join('')}</div>`;
 }
 
 function rowHtml(ev, m, mode) { return mode === 'pay' ? payRow(ev, m) : mode === 'att' ? attRow(ev, m) : rsvpRow(ev, m); }
@@ -2167,7 +2353,7 @@ function membersHtml() {
     <div class="tools">${isChair() ? '<button class="btn sm primary" data-a="addMember">+ 회원 추가</button>' : ''}<button class="btn sm" data-a="pasteContacts">연락처 붙여넣기</button>${vacctMode() ? '<button class="btn sm" data-a="pasteVaccts">전용 계좌 등록</button>' : ''}</div>
     ${chips('mem', [['all', '전체'], ['1', teamName(1, site)], ['2', teamName(2, site)], ['3', teamName(3, site)], ['off', '휴면·탈퇴']])}
     ${searchBox('data-mq', S.memQ, '이름·번호 검색')}
-    <div id="list">${groups.length ? groups.map(g => `<div class="tgroup"><div class="tgh" style="--tc:${TEAM_COLOR[g.no]}"><i></i>${h(teamName(g.no, site))}<small>${g.list.length}명</small></div>${g.list.map(memRow).join('')}</div>`).join('') : '<div class="empty">해당하는 회원이 없습니다.</div>'}</div>`;
+    <div id="list">${groups.length ? `<div class="tgroups">${groups.map(g => `<div class="tgroup"><div class="tgh" style="--tc:${TEAM_COLOR[g.no]}"><i></i>${h(teamName(g.no, site))}<small>${g.list.length}명</small></div>${g.list.map(memRow).join('')}</div>`).join('')}</div>` : '<div class="empty">해당하는 회원이 없습니다.</div>'}</div>`;
 }
 function memRow(m) {
   return `<div class="mrow tap" data-mem="${h(m.id)}"><div class="mn"><b>${h(m.name)}</b>${roleBadge(m)}${cardPill(m)}${m.title ? ` <span class="tag">${h(m.title)}</span>` : ''}${m.status && m.status !== '활동' ? ` <span class="tag">${h(m.status)}</span>` : ''}
@@ -2849,7 +3035,7 @@ function renderLead() {
     return `<div class="mrow"><div class="mn"><b>${h(m.name)}</b>${roleBadge(m)}${m.title ? ` <span class="tag">${h(m.title)}</span>` : ''}${m.id === me.id ? ' <span class="tag">나</span>' : ''}</div>${btn}</div>`;
   }).join('');
   const subs = L.members.filter(m => m.role === '반장').map(m => m.name);
-  app.innerHTML = `<div class="adm">
+  app.innerHTML = `<div class="adm lead">
     <header class="abar"><div class="abar-l"><b>${h(teamName(me.team, site))} 조장</b><span class="who">${h(me.name)}</span></div>
       <div class="abar-r"><span class="sync" id="sync"></span><button class="iconbtn" data-a="leadReload" aria-label="새로고침">⟳</button></div></header>
     <main class="pad"><div class="card" style="margin-top:0"><div class="ct">우리 조 반장 정하기</div>
